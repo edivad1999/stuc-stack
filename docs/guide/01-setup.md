@@ -57,7 +57,7 @@ Cursor has no `dependencies` field in `plugin.json`.
 
 [`/setup-stuc`](../../skills/setup-stuc/SKILL.md) writes `~/.cursor/rules/stuc-stack-models.mdc`, associates `docs/verify-*` (`stuc-stack: true` only) with this harness, and checks that the installed chrisbanes router `using-chrisbanes-skills` (not this plugin's `stuc-chrisbanes` glue), `compose-state-and-effects`, `edge-to-edge`, the official `android-cli` skill, and the `android` binary resolve (`which android` / `android -V`). That doctor is not a device proof.
 
-You only override what you care about. `inherit-parent` or `auto` means the subagent inherits the parent chat model.
+The defaults match the `large` budget: code, prose, and judgment run on Opus 5.5 at `xhigh`, and review panels and swarm workers run at `high` (with the Gemini panel seat at `gemini-4-neon-xhigh`). No role runs above `xhigh`. Outside a review panel, Fable 5.2 runs only when you name it for a task or after two Opus 5.5 runs of the same brief fail their check. `medium` lowers each role one level and `small` lowers it two. You only override what you care about. `inherit-parent` or `auto` means the subagent inherits the parent chat model. On rerun, `/setup-stuc` replaces old defaults it recognizes and keeps your other choices.
 
 ## Accept the verification offer, or don't
 

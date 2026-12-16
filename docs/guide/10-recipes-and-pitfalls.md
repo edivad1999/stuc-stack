@@ -76,9 +76,25 @@ You rarely need more words. You need the right name, and [the principles page](.
 
 That's the whole prompt. [`/bro`](../../skills/bro/SKILL.md) restates the last message like one human talking to another, no jargon, shorter. Use it when a reply is technically thorough and you still don't know what it said.
 
+## Reframe a vague problem before building
+
+```text
+/reframe the settings screen saves some fields right away and others only on submit, and users lose edits.
+```
+
+[`/reframe`](../../skills/reframe/SKILL.md) lists the problems your description could name, teaches 8 to 12 expert terms with checked links and borrowed analogies from neighboring fields, and rewrites your description with them.
+
+## Prune agent-facing prose
+
+```text
+/no-prose
+```
+
+[`/no-prose`](../../skills/no-prose/SKILL.md) inventories docs, rules, and skills, turns enforceable rules into code, types, lints, or tests, and prunes surviving prose by blinded ablation.
+
 ## The pitfalls
 
-- **Enumerating skills in the prompt.** "use /how then /architect then /arena" reorders steps the playbook already sequences. State the goal and constraints. Name a skill only to override a default.
+- **Enumerating skills in the prompt.** "use /architect then /arena then /interrogate" reorders steps the playbook already sequences. State the goal and constraints. Name a skill only to override a default.
 - **A vague finish condition.** "make it better" gives `/loop` nothing to check. Give a command or artifact that can pass or fail.
 - **Parallel agents in one worktree.** They overwrite each other and the diff becomes archaeology. Say "own worktree per attempt" and the isolation is free.
 - **Using `/arena` for coverage.** `/arena` repeats one design or code brief, then picks a base and grafts the best parts. `/swarm` partitions slices or declared race arms and aggregates one report.
