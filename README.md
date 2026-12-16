@@ -106,7 +106,7 @@ It writes the model rule, **doctors** upstreams, and **associates** `docs/verify
 
 ## Credit
 
-Tailored from the [pstack](https://github.com/cursor/plugins/tree/main/pstack) engineering stack (MIT, Lauren Tan). Copyright retained in `LICENSE`. Version here is `0.4.0`, synced to the pstack `0.15.51` engineering machine. It does not impersonate that version number.
+Tailored from the [pstack](https://github.com/cursor/plugins/tree/main/pstack) engineering stack (MIT, Lauren Tan). Copyright retained in `LICENSE`. Version here is `0.4.1`, synced to the pstack `0.15.51` engineering machine. It does not impersonate that version number.
 
 Project-local verification skill + feature-map **shape** follows [poteto/verification-skill-example](https://github.com/poteto/verification-skill-example) (fictional Atlas map). In this plugin that shape is Android: Gradle assemble, the `android` CLI, **android-verify**, no Node `check.sh`. Canonical files live in `docs/verify-<app>/`; Cursor/Claude/Codex only get a thin delegate. Sample: `skills/create-verification-skill/references/verify-notes-example/`.
 

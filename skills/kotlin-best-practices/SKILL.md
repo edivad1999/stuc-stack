@@ -58,4 +58,18 @@ Compose UI state/effects/slots/perf: `stuc-chrisbanes` then the installed chrisb
 
 **Per-ViewModel effects.** Each ViewModel owns a nested sealed `Effect` type with only the effects it emits. (P40)
 
-**R8-safe code over keep rules** when the library supports R8. No name-based class or resource lookups. (P45)
+**Use cases in domain.** Extracted use cases go in the domain module whenever their dependencies allow; keep them in the app module only when they need app-only dependencies. (P54)
+
+**ViewModel internal state and mapper.** Hold mutable flow/draft/flag/step data in one private `InternalState` updated atomically (never loose private `var`s beside `StateFlow`; `Job` handles may stay as `var`s). Map `InternalState` to a minimal, UI-shaped public `State` (never a 1:1 field copy) in a dedicated testable mapper class. Keep UI animation and display delays out of ViewModels. (P55)
+
+**Unwrapped nav and launch args.** Pass unwrapped, typed launch or nav arguments directly to the screen or ViewModel via DI parameters (`parametersOf`). Do not inject `SavedStateHandle` solely to unpack nav args, and do not pass raw `Bundle`s or Safe-Args wrapper classes into ViewModels. Multi-param Activity launches use one `@Parcelize` args class. (P56)
+
+**No local functions anywhere.** Never declare `fun` inside another `fun` (composables, ViewModel methods, `when` branches, or test helpers); extract top-level or class-level `private` functions with parameters. (P60)
+
+**when-branch comments.** Place comments on `when` branches on their own line above the branch so ktlint does not detach trailing comments onto the next branch. (P67)
+
+**No "chrome" wording.** Never use `"chrome"` in identifiers, KDoc, comments, deprecation messages, or copy; name the concrete parts or use `"options"`. (P67)
+
+**R8-safe code over keep rules** when the library supports R8: no `Resources.getIdentifier` or unannotated `Class.forName`, use `NavDestination.hasRoute<T>()` instead of `::class.qualifiedName` comparisons, and never use runtime `kotlin.reflect.typeOf<T>()` on generic classes. (P45)
+
+**Case-insensitive renames.** On macOS, rename casing-only `.kt` file changes through a temporary name (`git mv` twice) so the old casing does not stay on disk. (P71)

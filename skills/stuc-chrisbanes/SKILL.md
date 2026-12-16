@@ -61,7 +61,11 @@ Do not invent Compose/Kotlin design advice to paper over the missing skill. Do n
 
 ## Stuc overlays (do not replace the clusters)
 
-- Reuse existing design-system composables and modifiers. Search before reimplementing. (P9)
+- Reuse existing design-system composables and modifiers. Search before reimplementing, and check prior migrations for the same legacy component. (P9)
 - Keyboard, IME, and focus are product acceptance, not polish. Load `compose-focus-navigation` when that is the work. (P14)
 - Nested routes get a ViewModel per back-stack entry. Do not reuse one VM across subroutes. (P11)
 - Copy the last similar screen. Do not invent a new Compose architecture per screen. (P8)
+- No local `@Composable` or local `fun` inside another `fun`; extract top-level or class-level `private` functions with parameters. (P38, P60)
+- `XScreen` takes its concrete VM, hoists `Activity` callbacks (`LocalContext.current` suffices for context-only alerts), owns screen view tracking, and renders stateless `XContent(state, onIntent)`. WebView-only screens skip `@Preview`, screenshot tests, and `XContent` splits. (P40, P61, P62)
+- Peek-style `HorizontalPager`s use fixed `contentPadding` plus a `PageSize` fraction object; never measure width with `onGloballyPositioned` or `BoxWithConstraints`. (P64)
+- Animate modal bottom sheet size inside the sheet body, never on the host container; wrap sheet previews in the real sheet host with `SheetValue.Expanded`. (P66)

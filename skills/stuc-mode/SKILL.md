@@ -15,7 +15,7 @@ Bundled skills live at `../<name>/SKILL.md` from this file, so put this file's a
 
 ## Non-negotiables
 
-The Principles section below grounds every trigger. In your reply, name each principle that shaped a decision and the specific choice it changed. Cite only principles whose leaf SKILL.md you read this session. For architecture or git calls, also read `references/android-opinions.md`. Follow the repo in front of you. Do not invent a module graph.
+The Principles section below grounds every trigger. In your reply, name each principle that shaped a decision and the specific choice it changed. Cite only principles whose leaf SKILL.md you read this session. For architecture, Compose, testing, review, or git calls, also read `references/android-opinions.md`. Follow the repo in front of you. Do not invent a module graph.
 
 The remaining triggers live only here:
 
@@ -27,7 +27,7 @@ The remaining triggers live only here:
 - Before commit → **unslop** on the diff (never `/deslop` or `cursor-team-kit`). Before review → **no-comments**.
 - Shipping Android UI or device behavior → **android-verify** (Gradle assemble, then the `android` binary and official `android-cli` skill, then `docs/verify-<app>/` when it exists; never `control-ui` or `control-cli`; repro first on the same surface for bug fixes, P18). Non-Android surfaces: drive the real artifact yourself.
 - A number you measured → **benchmark-checklist**.
-- Kotlin/Compose design → **stuc-chrisbanes** (install, fail closed), then installed **using-chrisbanes-skills**, then the named cluster. Google product or migration workflows → **using-android-skills**. Editing `.kt` types, JSON stacks, ViewModel flags, or KMP module boundaries → **kotlin-best-practices** plus `references/android-opinions.md`.
+- Kotlin/Compose design → **stuc-chrisbanes** (install, fail closed), then installed **using-chrisbanes-skills**, then the named cluster. Google product or migration workflows → **using-android-skills**. Editing `.kt` files, ViewModels, navigation, JSON stacks, or KMP module boundaries → **kotlin-best-practices** plus `references/android-opinions.md`.
 - Git → user is the author, never `Co-authored-by` (P27). Rebase, force-push, and destructive git only with explicit permission (P26). Detect the git host from remotes (`gh`, `glab`, `gt` if already in use). Interactive work commits or pushes only on request, stays on the current branch, and opens PRs as drafts with no reviewers (P46, P47, P49). Autonomous runs own their commits, worktrees, and PRs.
 - PR status → the **Babysit** playbook, not Cursor's built-in babysit skill. Landing a green stack → the **Shipping** playbook.
 - Bot review comments → judge each on its merits (`references/bugbot-triage.md`).
