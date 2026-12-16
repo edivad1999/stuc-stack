@@ -42,9 +42,9 @@ When a bug has a cheap local test path, the whole prompt can be two words:
 
 In context, that's enough. [`/tdd`](../../skills/tdd/SKILL.md) writes the smallest test that fails for the intended reason, then the fix, then reruns the test. If a test would need broad harness setup or brittle mocks, the skill says so and uses the closest executable check instead. Don't force a test where a real command is stronger evidence.
 
-## Let Kotlin type rules load from chrisbanes
+## Load official Android and chrisbanes skills before coding
 
-[`kotlin-best-practices`](../../skills/kotlin-best-practices/SKILL.md) plus chrisbanes clusters (`kotlin-api-design`, `kotlin-concurrency-and-flow`, `kotlin-control-flow`) cover Kotlin type discipline. Install chrisbanes/skills. Do not copy those bodies here. Gradle runs go through chrisbanes `gradle-run`.
+For Android or Kotlin work, the playbook looks up the task in [`android-skill-dictionary.md`](../../skills/stuc-mode/references/android-skill-dictionary.md) first. Official Google [`using-android-skills`](../../skills/using-android-skills/SKILL.md) leaves load first as the primary Android reference (`android skills add --all` or `android skills add <skill-id>`). [`stuc-chrisbanes`](../../skills/stuc-chrisbanes/SKILL.md) (and installed `using-chrisbanes-skills`) complements them with Kotlin/Compose code idioms (`kotlin-api-design`, `kotlin-concurrency-and-flow`, `kotlin-control-flow`, `compose-*`) and `gradle-run`. [`kotlin-best-practices`](../../skills/kotlin-best-practices/SKILL.md) and [`android-opinions.md`](../../skills/stuc-mode/references/android-opinions.md) apply the stuc overlays on top. Do not copy upstream skill bodies here.
 
 ## Clean before you commit
 

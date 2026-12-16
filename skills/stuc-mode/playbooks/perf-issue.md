@@ -2,7 +2,7 @@
 
 **You own the measurement story. Plan, review, verify the numbers.** Tie every fix to a measurement, don't read source instead of measuring.
 
-1. Capture a baseline trace via the matching surface. Android UI jank: **android-verify** plus chrisbanes `compose-performance` (via **stuc-chrisbanes**, then the installed chrisbanes router **using-chrisbanes-skills**). Studio/profiler workflows: android/skills `android-profiler` (via **using-android-skills**). Do not paste those upstream bodies. Do not call `control-ui` or `control-cli`. Vet the baseline, and each later number, with the **benchmark-checklist** skill.
+1. Capture a baseline trace via the matching surface. Android UI jank and trace analysis: look up the surface in [`../references/android-skill-dictionary.md`](../references/android-skill-dictionary.md) — **android-verify** plus official `android/skills` first (`jetpack-compose-performance`, `android-profiler` for recording and `system-trace-analysis` / PerfettoSQL, or `anr-audit-and-fix` via **using-android-skills**), complemented by chrisbanes `compose-performance` (or `android-benchmark-comparison` when comparing physical device configurations) via **stuc-chrisbanes** → installed **using-chrisbanes-skills**. Do not paste those upstream bodies. Do not call `control-ui` or `control-cli`. Vet the baseline, and each later number, with the **benchmark-checklist** skill.
 2. Trace the code to ground hypotheses. Don't claim a perf ceiling without running it first.
    Try the performance mantras in order, cheapest first:
    1. Don't do it. Stop work whose result nothing uses rather than cheapening it.

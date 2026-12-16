@@ -13,15 +13,15 @@ This file is **not** a Compose treatise and **not** a second router. Leaf and cl
 
 ## When (Android / stuc tasks)
 
-Load this glue, then the installed chrisbanes router, when the task is:
+Official Google `android/skills` (`using-android-skills`) lead on Android tasks and take precedence whenever an official Android skill applies (`jetpack-compose-performance`, `testing-setup`, `styles`, `edge-to-edge`, `adaptive`, `navigation-3`, `navigation-event`, `migrate-xml-views-to-jetpack-compose`, profiling, security, Play, form factors, AI). Load this glue and the installed chrisbanes router **after** any matching `android/skills` (or on their own for pure Kotlin/Compose structure and Gradle runs) when the task needs:
 
-- Compose screens, state, effects, slots, performance, animations, focus, or Compose test shape
+- Compose state, effects, slots, animations, focus, or Compose test shape
 - Kotlin Flow, coroutines, control flow, API/types, or KMP expect/actual
 - Agent-initiated Gradle assemble or check (`gradle-run`)
 
-Google product workflows stay `using-android-skills`. Device proof stays `android-verify`.
+Device proof stays `android-verify`. See [`../stuc-mode/references/android-skill-dictionary.md`](../stuc-mode/references/android-skill-dictionary.md) for the combined call chain.
 
-HEAD cluster names (installed, not vendored): `compose-state-and-effects`, `compose-performance`, `compose-component-design`, `compose-animations`, `compose-focus-navigation`, `compose-ui-testing-patterns`, `kotlin-concurrency-and-flow`, `kotlin-api-design`, `kotlin-control-flow`, `gradle-run`.
+HEAD cluster names (installed, not vendored): `compose-state-and-effects`, `compose-performance`, `compose-component-design`, `compose-animations`, `compose-focus-navigation`, `compose-ui-testing-patterns`, `kotlin-concurrency-and-flow`, `kotlin-api-design`, `kotlin-control-flow`, `gradle-run`, plus `android-benchmark-comparison` and `release-kotlin-library`.
 
 Removed pre-cluster entrypoints (`compose-state-authoring`, `compose-state-hoisting`, `compose-side-effects`, `compose-recomposition-performance`, `compose-stability-diagnostics`, `compose-state-deferred-reads`, `compose-modifier-and-layout-style`, `compose-slot-api-pattern`, `kotlin-coroutines-structured-concurrency`, `kotlin-flow-state-event-modeling`, `kotlin-types-value-class`, `kotlin-multiplatform-expect-actual`) are **not** what a new install provides. Do not wait for them.
 

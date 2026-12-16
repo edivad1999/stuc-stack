@@ -106,13 +106,13 @@ It writes the model rule, **doctors** upstreams, and **associates** `docs/verify
 
 ## Credit
 
-Tailored from the [pstack](https://github.com/cursor/plugins/tree/main/pstack) engineering stack (MIT, Lauren Tan). Copyright retained in `LICENSE`. Version here is `0.4.1`, synced to the pstack `0.15.51` engineering machine. It does not impersonate that version number.
+Tailored from the [pstack](https://github.com/cursor/plugins/tree/main/pstack) engineering stack (MIT, Lauren Tan). Copyright retained in `LICENSE`. Version here is `0.4.2`, synced to the pstack `0.15.51` engineering machine. It does not impersonate that version number.
 
 Project-local verification skill + feature-map **shape** follows [poteto/verification-skill-example](https://github.com/poteto/verification-skill-example) (fictional Atlas map). In this plugin that shape is Android: Gradle assemble, the `android` CLI, **android-verify**, no Node `check.sh`. Canonical files live in `docs/verify-<app>/`; Cursor/Claude/Codex only get a thin delegate. Sample: `skills/create-verification-skill/references/verify-notes-example/`.
 
 ## Use
 
-`/stuc-mode` for non-trivial work. Compose/Kotlin design goes through `stuc-chrisbanes`, then the installed chrisbanes router `using-chrisbanes-skills`, then **cluster names**. Google workflows route to android/skills **leaf names**. Device proof is `/android-verify` (Gradle assemble, then the `android` binary). Gradle execution uses the installed chrisbanes `gradle-run` skill, not a copy in this plugin.
+`/stuc-mode` for non-trivial work. Android and Kotlin tasks first look up [`skills/stuc-mode/references/android-skill-dictionary.md`](skills/stuc-mode/references/android-skill-dictionary.md), read matching Google `android/skills` first via `using-android-skills`, complement with Kotlin/Compose idioms and `gradle-run` via `stuc-chrisbanes` and installed `using-chrisbanes-skills` (`android/skills` wins when both overlap), apply `kotlin-best-practices` and `android-opinions.md`, and run the matched `stuc-mode` playbook. Device proof is `/android-verify` (Gradle assemble, then the `android` binary). Gradle execution uses the installed chrisbanes `gradle-run` skill, not a copy in this plugin.
 
 Opinionated overlays come from the author’s Android/Kotlin work, restated without a particular product’s module graph. Follow the repo in front of you.
 
@@ -140,4 +140,4 @@ Catalog, roles, and generic engineering behavior match pstack. Examples and Andr
 - **Guide filename.** `docs/guide/02-stuc-mode.md` (not `02-poteto-mode.md`).
 - **No pstack guide art.** Copied `docs/guide/images/*.jpg` were deleted; markdown image embeds were removed.
 - **Harness-agnostic verify skills.** Generated `verify-<app>` lives in `docs/verify-<app>/` (skill + `features/` map). `.cursor/skills`, `.claude/skills`, and `.codex/skills` only get a thin delegate. `/setup-stuc` associates `stuc-stack: true` skills with the current harness and does not copy chrisbanes or android/skills into the project.
-- **Not in this plugin:** chrisbanes workflow extras (`to-plan`, `shepherd`, `implement-with-subagents`, `run-github-project`, `grounded-writing`) stay upstream. Install via `npx skills add chrisbanes/skills`. Local `~/.agents/skills/` (or this repo’s gitignored `.agents/skills/`) is the install location, not a vendor tree.
+- **Not in this plugin:** chrisbanes benchmark/release/workflow skills (`android-benchmark-comparison`, `release-kotlin-library`, `changelog`, `to-plan`, `shepherd`, `implement-with-subagents`, `grounded-writing`, `delegation`, `lead-task`, `orchestrate`, `sharpen`, `simplify-changes`; `run-github-project` removed upstream) stay upstream. Install via `npx skills add chrisbanes/skills`. Local `~/.agents/skills/` (or this repo’s gitignored `.agents/skills/`) is the install location, not a vendor tree.

@@ -99,6 +99,6 @@ The agent gives 8 to 12 expert terms, ranked by how much each would change what 
 
 **Pitfall:** don't enumerate skills in your prompt ("use /architect, then /arena, then /interrogate..."). The playbook already sequences them, and a hand-written sequence usually reorders or drops steps the playbook would have kept. Name a skill only when you want to override a specific choice.
 
-Read [`stuc-mode`](../../skills/stuc-mode/SKILL.md) itself for the full routing rules.
+Read [`stuc-mode`](../../skills/stuc-mode/SKILL.md) itself for the full routing rules, and [`android-skill-dictionary.md`](../../skills/stuc-mode/references/android-skill-dictionary.md) for the Android and chrisbanes skill call chain (which official skills load before the playbook and subagent brief).
 
 Next: [Understand the code](./03-understand.md).
