@@ -1,6 +1,6 @@
 # Set up stuc-stack
 
-Install upstreams first, then this plugin, pick models, then run a first task. `/setup-stuc` refuses to call the stack ready if chrisbanes, android/skills, or `android` is missing.
+Install upstreams first, then this plugin, pick a subagent effort, then run a first task. `/setup-stuc` refuses to call the stack ready if chrisbanes, android/skills, or `android` is missing.
 
 ## Install upstreams (not this git tree)
 
@@ -49,7 +49,7 @@ codex plugin add stuc-stack@stuc-stack
 
 Cursor has no `dependencies` field in `plugin.json`.
 
-## Pick your models and doctor
+## Pick an effort and doctor
 
 ```text
 /setup-stuc
@@ -57,13 +57,13 @@ Cursor has no `dependencies` field in `plugin.json`.
 
 [`/setup-stuc`](../../skills/setup-stuc/SKILL.md) writes `~/.cursor/rules/stuc-stack-models.mdc`, associates `docs/verify-*` (`stuc-stack: true` only) with this harness, and checks that the installed chrisbanes router `using-chrisbanes-skills` (not this plugin's `stuc-chrisbanes` glue), `compose-state-and-effects`, `edge-to-edge`, the official `android-cli` skill, and the `android` binary resolve (`which android` / `android -V`). That doctor is not a device proof.
 
-The defaults match the `large` budget: code, prose, and judgment run on Opus 5.5 at `xhigh`, and review panels and swarm workers run at `high` (with the Gemini panel seat at `gemini-4-neon-xhigh`). No role runs above `xhigh`. Outside a review panel, Fable 5.2 runs only when you name it for a task or after two Opus 5.5 runs of the same brief fail their check. `medium` lowers each role one level and `small` lowers it two. You only override what you care about. `inherit-parent` or `auto` means the subagent inherits the parent chat model. On rerun, `/setup-stuc` replaces old defaults it recognizes and keeps your other choices.
+Every subagent runs on the model of the chat that spawned it. There are no per-role models. The only choice is the reasoning effort subagents start from: `inherit`, `xhigh`, `high`, or `medium`. stuc-mode raises it one step for the hardest work and lowers it for verification and routine edits. Effort applies on hosts whose subagent tool takes an effort setting, such as Claude Code. Elsewhere subagents inherit the chat's effort. On rerun, `/setup-stuc` drops the per-role lines an older setup wrote and keeps its budget as the effort.
 
 ## Accept the verification offer, or don't
 
 If the project has no `docs/verify-*` skill, setup offers [`/create-verification-skill`](../../skills/create-verification-skill/SKILL.md) once. For Android apps, generated Drive calls **android-verify** (Gradle assemble, then the `android` CLI). It does not copy the android-cli skill into the repo. `/setup-stuc` also wires harness delegates for existing `stuc-stack: true` skills under `docs/` so Claude Code or Codex can `/verify-<app>` without copying chrisbanes into the project.
 
-After setup, start a new chat. The model rule applies to new sessions.
+After setup, start a new chat. The rule applies to new sessions.
 
 ## Run your first task
 

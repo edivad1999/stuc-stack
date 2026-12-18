@@ -10,4 +10,4 @@ Before writing code, trace every system the change touches, then sketch two diff
 
 Copy-the-last-screen and smallest-diff work may skip this skill with `architect skipped: copy last similar screen`.
 
-For a large or contested design, run the **arena** skill instead of sketching alone.
+Run the **arena** skill only when the user asks for it. When the two sketches stay tied and the choice is expensive to reverse, say so and offer arena instead of running it.

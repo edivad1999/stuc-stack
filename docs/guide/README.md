@@ -4,7 +4,7 @@
 
 Here's what you'll learn:
 
-1. [Set up stuc-stack](./01-setup.md). Install this plugin, upstreams, and pick your models.
+1. [Set up stuc-stack](./01-setup.md). Install this plugin and upstreams, and pick a subagent effort.
 2. [Route work through `/stuc-mode`](./02-stuc-mode.md). Give it a goal and watch it pick a playbook.
 3. [Understand the code](./03-understand.md). `/how`, `/why`, `/teach`, and `/recall` before you edit anything.
 4. [Design the change](./04-design.md). `/architect`, `/arena`, `/swarm`, and `/interrogate` before code locks in a shape.

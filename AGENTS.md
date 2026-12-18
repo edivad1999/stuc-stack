@@ -26,4 +26,6 @@ chrisbanes HEAD clusters include `compose-state-and-effects`, `compose-performan
 
 Entry: `/stuc-mode` (or the `stuc-mode` skill). Verification of Android UI: `android-verify`. Setup/doctor: `setup-stuc`.
 
+Single vendor on purpose: every subagent inherits the parent model. When syncing pstack upstream, take its other changes but keep the local version of model routing (arena directions, interrogate lenses, blinded fresh-context judges, effort-only `setup-stuc`, opt-in arena), then run `scripts/check-single-vendor.sh`.
+
 The human is the git author. Never add `Co-authored-by`. (P27) Rebase only with explicit permission. (P26)
